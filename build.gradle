@@ -35,7 +35,13 @@ protobuf {
     }
 }
 
-application {
+tasks.register('runServer', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.grpc.HelloServer'
+}
+
+tasks.register('runClient', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
     mainClass = 'com.example.grpc.HelloClient'
 }
 
